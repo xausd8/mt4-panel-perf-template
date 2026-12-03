@@ -1,5 +1,7 @@
 # MT4 Panel Performance Template（MQL4 面板性能基底模板）
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 一个面向 MetaTrader 4（MT4）的 MQL4 单文件面板基底模板（base template），聚焦在**界面性能与高 DPI 适配**，可作为后续策略面板（strategy panel）、订单管理面板的起步骨架。
 
 ## 能力特性（Features）
@@ -30,6 +32,14 @@
 - MetaTrader 4 终端
 - MQL4 编译器（MetaEditor 4）
 - 纯原生 MQL4，**无 DLL 依赖**
+
+## 工程要点（Engineering Notes）
+
+- **纯原生 MQL4**：不调用外部 DLL，仅使用 MT4 内置图表对象与定时器。
+- **编译状态**：MetaEditor 4 编译通过，`0 errors, 0 warnings`。
+- **性能设计**：对象注册表批量移动避免重建；`OnTimer` 30ms 节流消费鼠标事件；滚动只刷新可视行。
+- **几何与字号解耦**：几何尺寸走缩放像素换算，字号取磅值本身，避免高 DPI 下双重放大。
+- **编码规范**：源码 UTF-8 带 BOM，基准尺寸以 `BASE_` 前缀集中定义。
 
 ## 风险声明（Disclaimer）
 
